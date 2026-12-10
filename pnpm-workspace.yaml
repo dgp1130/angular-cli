@@ -26,6 +26,20 @@ minimumReleaseAgeExclude:
   - 'ng-packagr'
 overrides:
   '@angular/build': workspace:*
+  # Scoped overrides for preexisting upstream peer dependency mismatches.
+  # These omit the `:peer` selector to stay compatible with Renovate (renovatebot/renovate#48740);
+  # none of these parents declare the target package in regular `dependencies`.
+  # - `@angular/ng-dev` -> `firebase` -> `@firebase/crashlytics` declares `>= 14.0.0`, which excludes Angular prereleases on `main`.
+  '@firebase/crashlytics>@angular/core': '*'
+  '@firebase/crashlytics>@angular/router': '*'
+  # - `@angular/ng-dev` -> `@google-cloud/spanner` pulls `@opentelemetry/{context-async-hooks,core}@2.12.1` requiring `<1.10.0` while `1.10.0` is installed.
+  '@opentelemetry/context-async-hooks@2>@opentelemetry/api': '>=1.0.0 <=1.10.0'
+  '@opentelemetry/core@2>@opentelemetry/api': '>=1.0.0 <=1.10.0'
+  # - `eslint-plugin-import@2.32.0` does not yet declare ESLint 10 support in `peerDependencies`.
+  'eslint-plugin-import@2>eslint': '^2 || ^3 || ^4 || ^5 || ^6 || ^7.2.0 || ^8 || ^9 || ^10'
+  # - `@oxc-parser/binding-wasm32-wasi@0.162.0` pins `@emnapi/{core,runtime}@2.0.0-alpha.6` alongside `@napi-rs/wasm-runtime@1.2.7`.
+  '@napi-rs/wasm-runtime@1>@emnapi/core': '^1.7.1 || 2.0.0-alpha.6 || 2.0.0-beta.2 || 2.0.0-beta.3'
+  '@napi-rs/wasm-runtime@1>@emnapi/runtime': '^1.7.1 || 2.0.0-alpha.6 || 2.0.0-beta.2 || 2.0.0-beta.3'
 # Named catalogs for Bazel stamping placeholders in workspace peerDependencies.
 # `tools/substitutions.bzl` substitutes `catalog:angular-fw-peer-dep` and
 # `catalog:ng-packagr-peer-dep` with the real semver ranges during builds.
@@ -60,6 +74,9 @@ hoist: false
 # for peer dependencies, avoiding potential mismatches. In addition, it ensures we can continue
 # to rely on peer dependency placeholders substituted via Bazel.
 autoInstallPeers: false
+
+# Fail installs when any missing or incompatible peer dependency is detected.
+strictPeerDependencies: true
 
 allowBuilds:
   '@firebase/util': false
