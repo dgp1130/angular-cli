@@ -26,10 +26,10 @@
     "tslib": "^2.3.0"
   },
   "peerDependencies": {
-    "@angular/common": "0.0.0-ANGULAR-FW-PEER-DEP",
-    "@angular/core": "0.0.0-ANGULAR-FW-PEER-DEP",
-    "@angular/platform-server": "0.0.0-ANGULAR-FW-PEER-DEP",
-    "@angular/router": "0.0.0-ANGULAR-FW-PEER-DEP"
+    "@angular/common": "catalog:angular-fw-peer-dep",
+    "@angular/core": "catalog:angular-fw-peer-dep",
+    "@angular/platform-server": "catalog:angular-fw-peer-dep",
+    "@angular/router": "catalog:angular-fw-peer-dep"
   },
   "peerDependenciesMeta": {
     "@angular/platform-server": {

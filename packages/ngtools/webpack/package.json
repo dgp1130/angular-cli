@@ -11,7 +11,7 @@
     "aot"
   ],
   "peerDependencies": {
-    "@angular/compiler-cli": "0.0.0-ANGULAR-FW-PEER-DEP",
+    "@angular/compiler-cli": "catalog:angular-fw-peer-dep",
     "typescript": ">=6.0 <6.1",
     "webpack": "^5.54.0"
   },

@@ -26,6 +26,22 @@ minimumReleaseAgeExclude:
   - 'ng-packagr'
 overrides:
   '@angular/build': workspace:*
+# Named catalogs for Bazel stamping placeholders in workspace peerDependencies.
+# `tools/substitutions.bzl` substitutes `catalog:angular-fw-peer-dep` and
+# `catalog:ng-packagr-peer-dep` with the real semver ranges during builds.
+catalogs:
+  angular-fw-peer-dep:
+    '@angular/common': '*'
+    '@angular/compiler': '*'
+    '@angular/compiler-cli': '*'
+    '@angular/core': '*'
+    '@angular/localize': '*'
+    '@angular/platform-browser': '*'
+    '@angular/platform-server': '*'
+    '@angular/router': '*'
+    '@angular/service-worker': '*'
+  ng-packagr-peer-dep:
+    ng-packagr: '*'
 packageExtensions:
   grpc-gcp:
     peerDependencies:

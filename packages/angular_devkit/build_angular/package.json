@@ -69,16 +69,16 @@
     "sass": "1.109.0"
   },
   "peerDependencies": {
-    "@angular/compiler-cli": "0.0.0-ANGULAR-FW-PEER-DEP",
-    "@angular/core": "0.0.0-ANGULAR-FW-PEER-DEP",
-    "@angular/localize": "0.0.0-ANGULAR-FW-PEER-DEP",
-    "@angular/platform-browser": "0.0.0-ANGULAR-FW-PEER-DEP",
-    "@angular/platform-server": "0.0.0-ANGULAR-FW-PEER-DEP",
-    "@angular/service-worker": "0.0.0-ANGULAR-FW-PEER-DEP",
+    "@angular/compiler-cli": "catalog:angular-fw-peer-dep",
+    "@angular/core": "catalog:angular-fw-peer-dep",
+    "@angular/localize": "catalog:angular-fw-peer-dep",
+    "@angular/platform-browser": "catalog:angular-fw-peer-dep",
+    "@angular/platform-server": "catalog:angular-fw-peer-dep",
+    "@angular/service-worker": "catalog:angular-fw-peer-dep",
     "@angular/ssr": "^0.0.0-PLACEHOLDER",
     "browser-sync": "^3.0.2",
     "karma": "^6.3.0",
-    "ng-packagr": "0.0.0-NG-PACKAGR-PEER-DEP",
+    "ng-packagr": "catalog:ng-packagr-peer-dep",
     "tailwindcss": "^2.0.0 || ^3.0.0 || ^4.0.0",
     "typescript": ">=6.0 <6.1"
   },

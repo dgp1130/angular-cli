@@ -22,8 +22,10 @@ _stamp_substitutions = {
     "0.0.0-ENGINES-YARN": RELEASE_ENGINES_YARN,
     "0.0.0-NG-PACKAGR-VERSION": NG_PACKAGR_VERSION,
     "0.0.0-NG-PACKAGR-PEER-DEP": NG_PACKAGR_PEER_DEP,
+    "catalog:ng-packagr-peer-dep": NG_PACKAGR_PEER_DEP,
     "0.0.0-ANGULAR-FW-VERSION": ANGULAR_FW_VERSION,
     "0.0.0-ANGULAR-FW-PEER-DEP": ANGULAR_FW_PEER_DEP,
+    "catalog:angular-fw-peer-dep": ANGULAR_FW_PEER_DEP,
 }
 
 _no_stamp_substitutions = dict(_stamp_substitutions, **{

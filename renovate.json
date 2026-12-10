@@ -5,6 +5,11 @@
   "ignorePaths": ["tests/e2e/assets/**", "tests/schematics/update/packages/**"],
   "packageRules": [
     {
+      "enabled": false,
+      "matchFileNames": ["pnpm-workspace.yaml"],
+      "matchDepTypes": ["pnpm.catalog.angular-fw-peer-dep", "pnpm.catalog.ng-packagr-peer-dep"]
+    },
+    {
       "matchFileNames": ["tests/e2e/ng-snapshot/package.json"],
       "schedule": ["before 8am"]
     },
