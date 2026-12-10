@@ -44,6 +44,8 @@ jobs:
           key: ${{ runner.os }}-${{ hashFiles('.eslintrc.json') }}
       - name: Install node modules
         run: pnpm install --frozen-lockfile
+      - name: Check peer dependencies
+        run: pnpm peers check --recursive --lockfile-only
       - name: Generate JSON schema types
         # Schema types are required to correctly lint the TypeScript code
         run: pnpm run build-schema
