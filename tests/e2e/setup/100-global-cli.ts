@@ -19,11 +19,18 @@ export default async function () {
   const packageManager = getActivePackageManager();
 
   // Install global Angular CLI being tested, npm+yarn used by e2e tests.
-  await globalNpm([
+  // Enforce strict peer dependencies on non-snapshot builds so transitive peer conflicts
+  // in the built `@angular/cli` tarball fail CI instead of silently emitting ERESOLVE warnings.
+  const installArgs = [
     'install',
     '--global',
     `--registry=${testRegistry}`,
     '@angular/cli',
     `${packageManager}@${PACKAGE_MANAGER_VERSION[packageManager]}`,
-  ]);
+  ];
+  if (!argv['ng-snapshots']) {
+    installArgs.push('--strict-peer-deps');
+  }
+
+  await globalNpm(installArgs);
 }
